@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title> EcoBrand - FAQ </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Frequently asked questions about EcoBrand products, delivery, couriers and data.">
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <link rel="icon" type="image/jpg" href="images/logo.jpg">
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul id="navigation">
+                    <li class="logo"><img src="images/logo.jpg" alt="EcoBrand logo"></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="impact.html">Impact</a></li>
+                    <li><a href="couriers.html">Couriers</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li><a href="methodology.html">Our Data</a></li>
+                    <li><a href="faq.html" class="current">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="regpay.html">Register &amp; Pay</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="intro">
+                <h1> Frequently Asked Questions </h1>
+                <p class="slogan"> Transparency starts with clear answers. Click a question to read the answer. </p>
+            </section>
+
+            <!-- Each question is a button. toggleDetails('a1') shows or hides the answer with id="a1". -->
+            <section class="section">
+                <h2> Our Products </h2>
+
+                <button type="button" class="question" onclick="toggleDetails('a1')">Where are EcoBrand garments made?</button>
+                <p id="a1" class="hidden"> Every product card shows the country and workshop where it was
+                    made, and how many kilometres it travelled to reach Lyon. Our own collection is sewn in
+                    our Gerland workshop. </p>
+
+                <button type="button" class="question" onclick="toggleDetails('a2')">Are all your products 100% organic?</button>
+                <p id="a2" class="hidden"> No, and we prefer to say it clearly. Our cotton is certified
+                    organic (GOTS), but our wool is recycled and our hemp is grown without pesticides
+                    but has no organic label. Each card names the exact material. </p>
+
+                <button type="button" class="question" onclick="toggleDetails('a3')">Do you sell products from other brands?</button>
+                <p id="a3" class="hidden"> Yes. Independent producers who follow our five principles sell on
+                    EcoBrand. They are marked with a yellow "Partner" label. See the
+                    <a href="partners.html">Partners page</a>. </p>
+
+                <button type="button" class="question" onclick="toggleDetails('a4')">Can I get my garment repaired?</button>
+                <p id="a4" class="hidden"> Yes. Repairs are <span class="highlight">free for registered
+                    members</span> at our Saturday repair café in Gerland. </p>
+            </section>
+
+            <section class="section">
+                <h2> Orders and Delivery </h2>
+
+                <button type="button" class="question" onclick="toggleDetails('a5')">How do I order?</button>
+                <p id="a5" class="hidden"> Create an account and pay on the
+                    <a href="regpay.html">Register &amp; Pay</a> page. In this prototype the payment is a
+                    demonstration: no money is taken. </p>
+
+                <button type="button" class="question" onclick="toggleDetails('a6')">Who delivers my order in Lyon?</button>
+                <p id="a6" class="hidden"> One of our <a href="couriers.html">couriers</a>: a runner for
+                    small parcels and short distances, or a cyclist for everything else. </p>
+
+                <button type="button" class="question" onclick="toggleDetails('a7')">Is the sailing boat delivery real?</button>
+                <p id="a7" class="hidden"> Not yet. It is a project we are studying on the Saône and the
+                    Rhône. We will only announce it when it runs. </p>
+
+                <button type="button" class="question" onclick="toggleDetails('a8')">How do I contact you if I don't receive my order?</button>
+                <p id="a8" class="hidden"> Write to <a href="mailto:hello@ecobrand.fr">hello@ecobrand.fr</a>
+                    with your name and the date of your order, or use the form at the bottom of this page.
+                    We answer within two working days. </p>
+            </section>
+
+            <section class="section">
+                <h2> Couriers and Points </h2>
+
+                <button type="button" class="question" onclick="toggleDetails('a9')">How do I become a courier?</button>
+                <p id="a9" class="hidden"> Create a courier account on the
+                    <a href="regpay.html">Register &amp; Pay</a> page, then come to the Gerland workshop to
+                    pick up your first parcels. </p>
+
+                <button type="button" class="question" onclick="toggleDetails('a10')">Do couriers get more points for going fast?</button>
+                <p id="a10" class="hidden"> No. Couriers get a bonus for arriving within the customer's time
+                    slot, never for speed. Safety comes first. </p>
+            </section>
+
+            <section class="section">
+                <h2> Data and Impact </h2>
+
+                <button type="button" class="question" onclick="toggleDetails('a11')">How do you calculate CO2?</button>
+                <p id="a11" class="hidden"> We multiply the weight by the distance and by an emission factor
+                    for each type of transport. You can try it with our
+                    <a href="products.html#calculator">carbon calculator</a>. </p>
+
+                <button type="button" class="question" onclick="toggleDetails('a12')">Why doesn't the calculator include production?</button>
+                <p id="a12" class="hidden"> Because we do not yet have verified production data for every
+                    step. We show only what we can prove, and we explain the limits on the
+                    <a href="methodology.html">Our Data</a> page. </p>
+            </section>
+
+            <!-- Feedback form: function sendFeedback() in script.js -->
+            <section class="section" id="feedback">
+                <h2> Ask Us a Question or Give Feedback </h2>
+                <p> Your question is not in the list? Tell us. Your feedback helps us choose better
+                    products and suppliers. </p>
+
+                <form id="feedbackForm" onsubmit="return sendFeedback()">
+                    <label for="fbName">Your name:</label>
+                    <input type="text" id="fbName" placeholder="Camille">
+
+                    <label for="fbEmail">Your email:</label>
+                    <input type="email" id="fbEmail" placeholder="camille@example.com">
+
+                    <label>You are:</label>
+                    <label class="choice"><input type="radio" name="fbRole" value="customer" checked> a customer</label>
+                    <label class="choice"><input type="radio" name="fbRole" value="courier"> a courier</label>
+                    <label class="choice"><input type="radio" name="fbRole" value="partner"> a partner producer</label>
+
+                    <label for="fbTopic">Topic:</label>
+                    <select id="fbTopic">
+                        <option>A product</option>
+                        <option>My order or delivery</option>
+                        <option>Our data and calculator</option>
+                        <option>Something else</option>
+                    </select>
+
+                    <label for="fbMessage">Your message:</label>
+                    <textarea id="fbMessage" rows="5" placeholder="Write your question or feedback here"></textarea>
+
+                    <label class="choice"><input type="checkbox" id="fbReply"> I would like an answer by email</label>
+
+                    <input type="submit" value="Send" class="send">
+                </form>
+                <p id="fbResult" class="result"></p>
+            </section>
+        </main>
+
+        <footer id="footer">
+            <p> EcoBrand, 12 Rue de Gerland, 69007 Lyon, France - hello@ecobrand.fr<br>
+                #EcoB - EcoBrand for the Planet! - <span id="year"></span><br>
+                <span class="small">Student prototype: products, partners, couriers and figures are demo data.</span> </p>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title> EcoBrand - Couriers </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="The EcoBrand courier community in Lyon: points system and leaderboard.">
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <link rel="icon" type="image/jpg" href="images/logo.jpg">
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul id="navigation">
+                    <li class="logo"><img src="images/logo.jpg" alt="EcoBrand logo"></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="impact.html">Impact</a></li>
+                    <li><a href="couriers.html" class="current">Couriers</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li><a href="methodology.html">Our Data</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="regpay.html">Register &amp; Pay</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="intro">
+                <h1> Courier Community </h1>
+                <p class="slogan"> Deliver EcoBrand orders across Lyon, earn points, get rewards. </p>
+                <a href="regpay.html" class="button">Become a courier</a>
+            </section>
+
+            <section class="section">
+                <h2> How It Works </h2>
+                <ol>
+                    <li>Create a courier account on the <a href="regpay.html">Register &amp; Pay</a> page.</li>
+                    <li>Pick up your parcels at our Gerland workshop.</li>
+                    <li>Deliver them on foot, by bike or with the boat crew, within the time slot chosen by the customer.</li>
+                    <li>Collect points and exchange them for <a href="rewards.html">rewards</a>.</li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h2> How Points Are Calculated </h2>
+                <ul>
+                    <li><span class="highlight">10 points</span> for every delivery.</li>
+                    <li><span class="highlight">Points per kilometre:</span> 3 on foot, 2 by bike, 1 by
+                        boat (a boat carries many parcels at the same time).</li>
+                    <li><span class="highlight">5 bonus points</span> when the parcel arrives within the
+                        customer's time slot.</li>
+                </ul>
+                <p> Example: Lina made 64 deliveries (64 × 10 = 640), rode 410 km by bike (410 × 2 = 820)
+                    and was on time 61 times (61 × 5 = 305). Total: 640 + 820 + 305 = 1,765 points. </p>
+            </section>
+
+            <section class="section">
+                <h2> Safety First </h2>
+                <p> Our points reward regular and careful couriers, not fast ones. </p>
+                <ul>
+                    <li>There is <span class="highlight">no bonus for speed</span>: arriving early gives
+                        the same points as arriving on time.</li>
+                    <li>Time slots are two hours long, so nobody needs to rush.</li>
+                    <li>A helmet and lights are required for every bike delivery.</li>
+                    <li>No deliveries are given during storms or heavy rain.</li>
+                </ul>
+            </section>
+
+            <!-- Leaderboard: an ordered list styled with Flexbox. Data is fictional. -->
+            <section class="section">
+                <h2> Leaderboard - Spring Season </h2>
+                <ol class="leaderboard">
+                    <li class="head"><span>Rank</span><span>Courier</span><span>Mode</span><span>Deliveries</span><span>Distance</span><span>On time</span><span>Points</span></li>
+                    <li class="first"><span>1</span><span>Lina R.</span><span>Bike</span><span>64</span><span>410 km</span><span>61</span><span class="points">1,765</span></li>
+                    <li><span>2</span><span>Sarah K.</span><span>Bike</span><span>51</span><span>330 km</span><span>47</span><span class="points">1,405</span></li>
+                    <li><span>3</span><span>La Vogue crew</span><span>Boat</span><span>90</span><span>48 km</span><span>88</span><span class="points">1,388</span></li>
+                    <li><span>4</span><span>Tom B.</span><span>On foot</span><span>58</span><span>160 km</span><span>57</span><span class="points">1,345</span></li>
+                    <li><span>5</span><span>Yanis M.</span><span>Bike</span><span>40</span><span>260 km</span><span>38</span><span class="points">1,110</span></li>
+                    <li><span>6</span><span>Chloé D.</span><span>On foot</span><span>35</span><span>95 km</span><span>35</span><span class="points">810</span></li>
+                    <li><span>7</span><span>Hugo P.</span><span>Bike</span><span>22</span><span>140 km</span><span>20</span><span class="points">600</span></li>
+                    <li><span>8</span><span>Inès T.</span><span>On foot</span><span>18</span><span>52 km</span><span>18</span><span class="points">426</span></li>
+                </ol>
+                <p class="small"> Fictional couriers and numbers, used to show how the leaderboard would
+                    work. The boat crew is a test route of our sailing boat project. </p>
+            </section>
+        </main>
+
+        <footer id="footer">
+            <p> EcoBrand, 12 Rue de Gerland, 69007 Lyon, France - hello@ecobrand.fr<br>
+                #EcoB - EcoBrand for the Planet! - <span id="year"></span><br>
+                <span class="small">Student prototype: products, partners, couriers and figures are demo data.</span> </p>
+        </footer>
+    </body>
+</html>

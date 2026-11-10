@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title> EcoBrand - Impact </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="How EcoBrand delivers in Lyon without fuel, and how much CO2 it saves.">
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <link rel="icon" type="image/jpg" href="images/logo.jpg">
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul id="navigation">
+                    <li class="logo"><img src="images/logo.jpg" alt="EcoBrand logo"></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="impact.html" class="current">Impact</a></li>
+                    <li><a href="couriers.html">Couriers</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li><a href="methodology.html">Our Data</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="regpay.html">Register &amp; Pay</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="intro">
+                <h1> Delivery Impact </h1>
+                <p class="slogan"> The last kilometres of your order, without fuel. </p>
+            </section>
+
+            <section class="section">
+                <h2> Why Delivery Matters </h2>
+                <p> In most cities, online orders reach customers in vans. Vans burn fuel, add traffic and
+                    pollute the air of the streets we live in. Inside Lyon, EcoBrand replaces them with
+                    people: runners, cyclists and, as a project, a sailing boat on the rivers. </p>
+            </section>
+
+            <section class="section">
+                <h2> Our Three Delivery Modes </h2>
+                <div class="products">
+                    <article class="card">
+                        <div class="photo">Photo: a runner with a small backpack</div>
+                        <h3> Runners </h3>
+                        <p> For small parcels over short distances, for example inside one district.
+                            Up to 2 kg and about 3 km per delivery. </p>
+                    </article>
+                    <article class="card">
+                        <div class="photo">Photo: a cargo bike in Lyon</div>
+                        <h3> Cyclists </h3>
+                        <p> Our main mode. Cargo bikes reach every district of Lyon and carry up to
+                            several parcels at once. </p>
+                    </article>
+                    <article class="card">
+                        <div class="photo">Photo: a sailing boat on the Saône</div>
+                        <h3> Sailing boat <span class="badge partner-badge">Project</span></h3>
+                        <p> A concept we are studying: carrying parcels between river quays on the Saône
+                            and the Rhône, then a cyclist does the last part. It is not running yet. </p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- CO2 saved calculator: function calculateSaving() in script.js -->
+            <section class="section" id="saving">
+                <h2> How Much CO2 Does Your Delivery Save? </h2>
+                <p> Compare one of our deliveries with the same parcel carried by a van. </p>
+
+                <form id="savingForm" onsubmit="return calculateSaving()">
+                    <label for="mode">Delivery mode:</label>
+                    <select id="mode">
+                        <option value="Cyclist">Cyclist</option>
+                        <option value="Runner">Runner</option>
+                        <option value="Sailing boat">Sailing boat (project)</option>
+                    </select>
+
+                    <label for="parcelWeight">Parcel weight (kg):</label>
+                    <input type="number" id="parcelWeight" min="0.1" step="0.1" value="1">
+
+                    <label for="cityDistance">Delivery distance in Lyon (km):</label>
+                    <input type="number" id="cityDistance" min="0.1" step="0.1" placeholder="for example 5">
+
+                    <input type="submit" value="Compare" class="send">
+                </form>
+                <p id="savingResult" class="result"></p>
+
+                <p class="disclaimer"> <strong>Method and limits.</strong> The van is calculated with the
+                    road freight factor of our source (0.12 kg CO2 per tonne-km, McKinnon et al., 2015).
+                    A small city van usually emits more per parcel than this average, so the saving shown
+                    is probably lower than the real one. Our modes count as 0 g because no fuel is burnt
+                    during the trip; making the bikes and the boat, and the food of our couriers, are not
+                    included. </p>
+            </section>
+
+            <section class="section">
+                <h2> What the Numbers Tell Us </h2>
+                <p> For one parcel, the saving is a few grams. It becomes visible when it is repeated:
+                    every 1,000 deliveries add up. The calculator on the
+                    <a href="products.html#calculator">Products page</a> also shows that the biggest part
+                    of transport CO2 comes from the journey to Lyon. This is why we choose suppliers in
+                    Europe and ship by sea, never by plane. </p>
+                <h3> What you can do </h3>
+                <ul>
+                    <li>Group your items in one order.</li>
+                    <li>Collect your order at our Gerland workshop.</li>
+                    <li>Choose products made closer to Lyon.</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer id="footer">
+            <p> EcoBrand, 12 Rue de Gerland, 69007 Lyon, France - hello@ecobrand.fr<br>
+                #EcoB - EcoBrand for the Planet! - <span id="year"></span><br>
+                <span class="small">Student prototype: products, partners, couriers and figures are demo data.</span> </p>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title> EcoBrand - Register &amp; Pay </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Create an EcoBrand account as a customer, courier or partner, and pay for your order.">
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <link rel="icon" type="image/jpg" href="images/logo.jpg">
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul id="navigation">
+                    <li class="logo"><img src="images/logo.jpg" alt="EcoBrand logo"></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="impact.html">Impact</a></li>
+                    <li><a href="couriers.html">Couriers</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li><a href="methodology.html">Our Data</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="regpay.html" class="current">Register &amp; Pay</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="intro">
+                <h1> Register &amp; Pay </h1>
+                <p class="slogan"> One account for customers, couriers and partner producers. </p>
+            </section>
+
+            <section class="section">
+                <p class="disclaimer"> <strong>Demonstration forms.</strong> Nothing you type here is saved
+                    or sent, and no payment is taken. Please do not enter real card details. </p>
+            </section>
+
+            <!-- Registration form: function register() in script.js -->
+            <section class="section" id="register">
+                <h2> Create Your Account </h2>
+                <form id="registerForm" onsubmit="return register()">
+                    <label for="regName">Full name:</label>
+                    <input type="text" id="regName" placeholder="Shujuan Zhang">
+
+                    <label for="regEmail">Email:</label>
+                    <input type="email" id="regEmail" placeholder="name@example.com">
+
+                    <label for="regPassword">Password (at least 8 characters):</label>
+                    <input type="password" id="regPassword">
+
+                    <label for="regConfirm">Confirm password:</label>
+                    <input type="password" id="regConfirm">
+
+                    <label for="regType">I want to:</label>
+                    <select id="regType">
+                        <option value="customer">Buy products (customer)</option>
+                        <option value="courier">Deliver orders in Lyon (courier)</option>
+                        <option value="partner">Sell my products (partner producer)</option>
+                    </select>
+
+                    <label class="choice"><input type="checkbox" id="regNews"> Send me the #EcoB newsletter</label>
+
+                    <input type="submit" value="Register" class="send">
+                </form>
+                <p id="regResult" class="result"></p>
+            </section>
+
+            <!-- Payment form: function pay() in script.js -->
+            <section class="section" id="payment">
+                <h2> Pay for Your Order </h2>
+                <form id="payForm" onsubmit="return pay()">
+                    <!-- The value of each option is its price in euros -->
+                    <label for="payProduct">Product:</label>
+                    <select id="payProduct">
+                        <option value="29">Organic Cotton T-shirt - 29 €</option>
+                        <option value="89">Recycled Wool Sweater - 89 €</option>
+                        <option value="75">Hemp Trousers - 75 €</option>
+                        <option value="45">Upcycled Silk Scarf - 45 €</option>
+                        <option value="119">Recycled Running Shoes - 119 €</option>
+                        <option value="12">Organic Cotton Socks - 12 €</option>
+                        <option value="35">Merino Running Tee - 35 €</option>
+                        <option value="48">Running Backpack - 48 €</option>
+                    </select>
+
+                    <label for="payQuantity">Quantity:</label>
+                    <input type="number" id="payQuantity" min="1" value="1">
+
+                    <label for="payDelivery">Delivery:</label>
+                    <select id="payDelivery">
+                        <option value="3.5">By bike in Lyon - 3.50 €</option>
+                        <option value="2.5">On foot, under 3 km - 2.50 €</option>
+                        <option value="0">Pick-up at the Gerland workshop - free</option>
+                    </select>
+
+                    <label for="payCode">Discount code (optional):</label>
+                    <input type="text" id="payCode" placeholder="ECOB10 gives 10 % off">
+
+                    <label for="payHolder">Name on the card:</label>
+                    <input type="text" id="payHolder">
+
+                    <label for="payCard">Card number (demo):</label>
+                    <input type="text" id="payCard" maxlength="16" placeholder="1234567812345678">
+
+                    <label for="payExpiry">Expiry date:</label>
+                    <input type="text" id="payExpiry" placeholder="MM/YY">
+
+                    <input type="submit" value="Pay now" class="send">
+                </form>
+                <p id="payResult" class="result"></p>
+            </section>
+        </main>
+
+        <footer id="footer">
+            <p> EcoBrand, 12 Rue de Gerland, 69007 Lyon, France - hello@ecobrand.fr<br>
+                #EcoB - EcoBrand for the Planet! - <span id="year"></span><br>
+                <span class="small">Student prototype: products, partners, couriers and figures are demo data.</span> </p>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title> EcoBrand - Our Data </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="How EcoBrand calculates its numbers: formulas, sources and limits.">
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <link rel="icon" type="image/jpg" href="images/logo.jpg">
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul id="navigation">
+                    <li class="logo"><img src="images/logo.jpg" alt="EcoBrand logo"></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="impact.html">Impact</a></li>
+                    <li><a href="couriers.html">Couriers</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li><a href="methodology.html" class="current">Our Data</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="regpay.html">Register &amp; Pay</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="intro">
+                <h1> Our Data </h1>
+                <p class="slogan"> Every number on this site, how it is calculated and what it leaves out. </p>
+            </section>
+
+            <section class="section">
+                <h2> Read This First </h2>
+                <p class="disclaimer"> This website is a student prototype. The products, partners,
+                    couriers, distances and points are realistic examples, not real company data. The
+                    emission factors, however, come from a published source (below). </p>
+            </section>
+
+            <section class="section">
+                <h2> Carbon Footprint Calculator </h2>
+                <p> Used on the <a href="products.html#calculator">Products page</a>. </p>
+                <p class="highlight"> CO2 (kg) = weight (tonnes) × distance (km) × emission factor (kg CO2 per tonne-km) </p>
+                <h3> Emission factors </h3>
+                <ul>
+                    <li>Air freight: 0.21 kg CO2 per tonne-km</li>
+                    <li>Road freight: 0.12 kg CO2 per tonne-km</li>
+                    <li>Sea freight: 0.008 kg CO2 per tonne-km</li>
+                    <li>Bike or on foot: 0 kg (no fuel burnt)</li>
+                </ul>
+                <h3> Worked example </h3>
+                <p> A 0.4 kg garment travelling 9,200 km: </p>
+                <ul>
+                    <li>By air: 0.0004 × 9,200 × 0.21 = about 0.773 kg of CO2</li>
+                    <li>By sea: 0.0004 × 9,200 × 0.008 = about 0.029 kg of CO2</li>
+                </ul>
+                <p> Air freight emits about 26 times more than sea freight for the same journey. </p>
+                <h3> What is not included </h3>
+                <p> Growing the fibre, spinning, dyeing, sewing, packaging, washing at home and end of
+                    life. For most garments these steps emit more than transport, so our calculator
+                    shows only one part of the footprint. We prefer a small, honest number to a big,
+                    unverifiable one. </p>
+            </section>
+
+            <section class="section">
+                <h2> Delivery Saving Calculator </h2>
+                <p> Used on the <a href="impact.html">Impact page</a>. </p>
+                <p class="highlight"> CO2 saved = van emissions - courier emissions </p>
+                <ul>
+                    <li>Van: weight × distance × 0.12 (road freight factor above).</li>
+                    <li>Runner, cyclist, sailing boat: 0 g during the trip.</li>
+                </ul>
+                <p> Limits: a small city van often emits more than this average road factor, and making
+                    the bikes and the boat is not counted. </p>
+            </section>
+
+            <section class="section">
+                <h2> Courier Points </h2>
+                <p> Used on the <a href="couriers.html">Couriers page</a>. </p>
+                <p class="highlight"> Points = 10 × deliveries + points per km × distance + 5 × deliveries on time </p>
+                <p> Points per km: 3 on foot, 2 by bike, 1 by boat. There is no bonus for speed. </p>
+            </section>
+
+            <section class="section">
+                <h2> Sources and Regulation </h2>
+                <ul>
+                    <li>McKinnon, A., Browne, M., Whiteing, A. &amp; Piecyk, M. (2015). <em>Green Logistics:
+                        Improving the Environmental Sustainability of Logistics</em> (3rd ed.). Kogan Page.
+                        Source of the emission factors.</li>
+                    <li><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000041553759/" target="_blank">AGEC Law (2020)</a>:
+                        French anti-waste law that requires environmental information for textile products.</li>
+                    <li><a href="https://www.europarl.europa.eu/legislative-train/theme-a-european-green-deal/file-sustainable-products-initiative" target="_blank">EU Sustainable Products Regulation</a>:
+                        products must document their impacts, and misleading green claims are prohibited.</li>
+                    <li><a href="https://affichage-environnemental.ademe.fr/en" target="_blank">French environmental labelling guidance (ADEME)</a>:
+                        the official French method. Our prototype does not calculate this official score.</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer id="footer">
+            <p> EcoBrand, 12 Rue de Gerland, 69007 Lyon, France - hello@ecobrand.fr<br>
+                #EcoB - EcoBrand for the Planet! - <span id="year"></span><br>
+                <span class="small">Student prototype: products, partners, couriers and figures are demo data.</span> </p>
+        </footer>
+    </body>
+</html>

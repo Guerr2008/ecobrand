@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title> EcoBrand - Products </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="EcoBrand and partner clothing, with supply chain profiles and a carbon footprint calculator.">
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <link rel="icon" type="image/jpg" href="images/logo.jpg">
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul id="navigation">
+                    <li class="logo"><img src="images/logo.jpg" alt="EcoBrand logo"></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="products.html" class="current">Products</a></li>
+                    <li><a href="impact.html">Impact</a></li>
+                    <li><a href="couriers.html">Couriers</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li><a href="methodology.html">Our Data</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="regpay.html">Register &amp; Pay</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="intro">
+                <h1> Our Products </h1>
+                <p class="slogan"> Every garment comes with its origin, its materials and its kilometres. </p>
+                <a href="#calculator" class="button">Go to the carbon calculator</a>
+            </section>
+
+            <section class="section">
+                <h2> How to Read a Product Card </h2>
+                <ul>
+                    <li><span class="badge">EcoBrand</span> designed and sewn in our Lyon workshop</li>
+                    <li><span class="badge partner-badge">Partner</span> made by an independent producer who follows our five principles</li>
+                    <li><strong>Origin</strong>: where the product was made and how far it travelled to Lyon</li>
+                    <li><strong>Transport CO2</strong>: calculated with the same method as the calculator below</li>
+                </ul>
+            </section>
+
+            <!-- Our own collection -->
+            <section class="section">
+                <h2> The EcoBrand Collection </h2>
+                <div class="products">
+                    <article class="card">
+                        <img src="images/tshirt.jpg" alt="Organic cotton T-shirt">
+                        <p><span class="badge">EcoBrand</span> <span class="badge">GOTS organic cotton</span></p>
+                        <h3> Organic Cotton T-shirt </h3>
+                        <p class="origin"> Fabric from Izmir, Turkey - sewn in Lyon - about 2,700 km by road </p>
+                        <p> Organic cotton jersey, cut and sewn in our Gerland workshop, with reinforced seams
+                            for a longer life. </p>
+                        <p class="small"> Weight 0.2 kg - Transport CO2: about 0.065 kg </p>
+                        <p class="price"> 29 € </p>
+                    </article>
+
+                    <article class="card">
+                        <img src="images/sweater.jpg" alt="Recycled wool sweater">
+                        <p><span class="badge">EcoBrand</span> <span class="badge">Recycled wool</span></p>
+                        <h3> Recycled Wool Sweater </h3>
+                        <p class="origin"> Made in Prato, Italy - about 750 km by road </p>
+                        <p> Knitted from recycled wool fibres. Sold with a darning kit: designed to be
+                            repaired, not thrown away. </p>
+                        <p class="small"> Weight 0.6 kg - Transport CO2: about 0.054 kg </p>
+                        <p class="price"> 89 € </p>
+                    </article>
+
+                    <article class="card">
+                        <img src="images/trousers.jpg" alt="Hemp trousers">
+                        <p><span class="badge">EcoBrand</span> <span class="badge">European hemp</span></p>
+                        <h3> Hemp Trousers </h3>
+                        <p class="origin"> Made in Porto, Portugal - about 1,600 km by road </p>
+                        <p> Hemp needs little water and no pesticides. Reinforced knees that can be
+                            replaced at our repair café. </p>
+                        <p class="small"> Weight 0.5 kg - Transport CO2: about 0.096 kg </p>
+                        <p class="price"> 75 € </p>
+                    </article>
+                    <article class="card">
+                        <img src="images/merino-tee.jpg" alt="Merino running tee">
+                        <p><span class="badge">EcoBrand</span> <span class="badge">Merino wool</span></p>
+                        <h3> Merino Running Tee </h3>
+                        <p class="origin"> Made in Nantes, France - about 600 km by road </p>
+                        <p> A lightweight running and cycling top in merino wool, the one our couriers wear. </p>
+                        <p class="small"> Weight 0.15 kg - Transport CO2: about 0.011 kg </p>
+                        <p class="price"> 35 € </p>
+                    </article>
+
+                    <article class="card">
+                        <img src="images/backpack.jpg" alt="Running backpack">
+                        <p><span class="badge">EcoBrand</span> <span class="badge">Courier gear</span></p>
+                        <h3> Running Backpack </h3>
+                        <p class="origin"> Made in Porto, Portugal - about 1,600 km by road </p>
+                        <p> A compact pack with a stable fit and a pocket for carrying a parcel on your run,
+                            ride or walk. </p>
+                        <p class="small"> Weight 0.4 kg - Transport CO2: about 0.077 kg </p>
+                        <p class="price"> 48 € </p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Products from partner producers: the platform is not only our own shop -->
+            <section class="section">
+                <h2> From Our Partners </h2>
+                <div class="products">
+                    <article class="card">
+                        <div class="photo">Photo: upcycled silk scarf</div>
+                        <p><span class="badge partner-badge">Partner</span> <span class="badge">Upcycled</span></p>
+                        <h3> Upcycled Silk Scarf </h3>
+                        <p class="origin"> Atelier Soie Vive, Croix-Rousse, Lyon - about 4 km by bike </p>
+                        <p> Made from unsold silk fabric that would otherwise have been thrown away. </p>
+                        <p class="small"> Weight 0.1 kg - Transport CO2: 0 kg </p>
+                        <p class="price"> 45 € </p>
+                    </article>
+
+                    <article class="card">
+                        <img src="images/shoes.jpg" alt="Recycled running shoes">
+                        <p><span class="badge partner-badge">Partner</span> <span class="badge">Recycled sole</span></p>
+                        <h3> Recycled Running Shoes </h3>
+                        <p class="origin"> Trail Vert, Felgueiras, Portugal - about 1,700 km by road </p>
+                        <p> Sole made with recycled rubber, upper in recycled polyester. Can be resoled
+                            instead of replaced. </p>
+                        <p class="small"> Weight 0.9 kg - Transport CO2: about 0.184 kg </p>
+                        <p class="price"> 119 € </p>
+                    </article>
+
+                    <article class="card">
+                        <div class="photo">Photo: organic cotton socks</div>
+                        <p><span class="badge partner-badge">Partner</span> <span class="badge">GOTS organic cotton</span></p>
+                        <h3> Organic Cotton Socks </h3>
+                        <p class="origin"> Kapas Co-op, Tamil Nadu, India - about 8,000 km by sea + 315 km by road </p>
+                        <p> Knitted by a farmers' co-operative. Shipped by sea, never by plane. </p>
+                        <p class="small"> Weight 0.06 kg - Transport CO2: about 0.006 kg </p>
+                        <p class="price"> 12 € </p>
+                    </article>
+                </div>
+                <p class="small"> Partner names are fictional examples for this prototype. </p>
+            </section>
+
+            <!-- Supply chain profiles: each step from the raw material to the customer -->
+            <section class="section">
+                <h2> Supply Chain Profiles </h2>
+                <p> Where and how three of our products are made, step by step. </p>
+
+                <h3> Organic Cotton T-shirt </h3>
+                <ol class="steps">
+                    <li><strong>Fibre:</strong> organic cotton grown without synthetic pesticides in the Aegean region, Turkey (GOTS certified).</li>
+                    <li><strong>Fabric:</strong> spun and knitted in Izmir with dyes that meet the OEKO-TEX Standard 100.</li>
+                    <li><strong>Transport:</strong> about 2,700 km by truck from Izmir to Lyon.</li>
+                    <li><strong>Making:</strong> cut and sewn in our Gerland workshop by employees paid a fair wage.</li>
+                    <li><strong>Delivery:</strong> by bike or on foot inside Lyon.</li>
+                    <li><strong>End of life:</strong> free repairs at our repair café, then take-back for recycling.</li>
+                </ol>
+
+                <h3> Recycled Wool Sweater </h3>
+                <ol class="steps">
+                    <li><strong>Fibre:</strong> old wool garments collected and sorted by colour in Prato, Italy, so no new dye is needed.</li>
+                    <li><strong>Yarn:</strong> the wool is shredded, re-spun and knitted in Prato.</li>
+                    <li><strong>Transport:</strong> about 750 km by truck from Prato to Lyon.</li>
+                    <li><strong>Packing:</strong> quality check in Lyon, recycled cardboard, no plastic.</li>
+                    <li><strong>Delivery:</strong> by bike or on foot inside Lyon.</li>
+                    <li><strong>End of life:</strong> darning kit included, and the sweater can be recycled again.</li>
+                </ol>
+
+                <h3> Organic Cotton Socks (Kapas Co-op) </h3>
+                <ol class="steps">
+                    <li><strong>Fibre:</strong> organic cotton grown by a farmers' co-operative in Tamil Nadu, India.</li>
+                    <li><strong>Knitting:</strong> in Tiruppur, in a workshop checked against the ILO core labour standards.</li>
+                    <li><strong>Transport:</strong> about 8,000 km by sea to Marseille, then 315 km by truck to Lyon.
+                        By plane, the sea part would emit about 26 times more CO2.</li>
+                    <li><strong>Delivery:</strong> by bike or on foot inside Lyon.</li>
+                </ol>
+            </section>
+
+            <!-- Carbon footprint calculator: function calculateCarbon() in script.js -->
+            <section class="section" id="calculator">
+                <h2> Carbon Footprint Calculator </h2>
+                <p> Choose a product, its distance to Lyon and the transport method to estimate the CO2
+                    produced by its journey. </p>
+
+                <form id="carbonForm" onsubmit="return calculateCarbon()">
+                    <label for="product">Product:</label>
+                    <select id="product">
+                        <option value="0.2">Organic Cotton T-shirt (0.2 kg)</option>
+                        <option value="0.6">Recycled Wool Sweater (0.6 kg)</option>
+                        <option value="0.5">Hemp Trousers (0.5 kg)</option>
+                        <option value="0.1">Upcycled Silk Scarf (0.1 kg)</option>
+                        <option value="0.9">Recycled Running Shoes (0.9 kg)</option>
+                        <option value="0.06">Organic Cotton Socks (0.06 kg)</option>
+                        <option value="0.15">Merino Running Tee (0.15 kg)</option>
+                        <option value="0.4">Running Backpack (0.4 kg)</option>
+                    </select>
+
+                    <label for="quantity">Quantity:</label>
+                    <input type="number" id="quantity" min="1" value="1">
+
+                    <label for="distance">Distance from the production site to Lyon (km):</label>
+                    <input type="number" id="distance" min="1" placeholder="for example 2700">
+
+                    <label for="transport">Transport method:</label>
+                    <select id="transport">
+                        <option value="0.12">Road (truck): 0.12 kg CO2 per tonne-km</option>
+                        <option value="0.008">Sea (ship): 0.008 kg CO2 per tonne-km</option>
+                        <option value="0.21">Air (plane): 0.21 kg CO2 per tonne-km</option>
+                        <option value="0">Bike or on foot: 0 kg CO2</option>
+                    </select>
+
+                    <input type="submit" value="Calculate" class="send">
+                </form>
+                <p id="result" class="result"></p>
+
+                <p class="small"> Distances on our cards: T-shirt 2,700 km, Sweater 750 km, Trousers 1,600 km,
+                    Scarf 4 km, Shoes 1,700 km, Socks 8,000 km by sea (+ 315 km by road),
+                    Merino Tee 600 km, Backpack 1,600 km. </p>
+
+                <!-- The disclaimer is part of the calculator, not small print -->
+                <p class="disclaimer"> <strong>Method and limits.</strong> This calculator only estimates
+                    the transport emissions from the production site to Lyon. Growing the fibre, making the
+                    fabric, dyeing, packaging, washing and end of life are not included, so the real
+                    footprint of a garment is higher. Emission factors: McKinnon, Browne, Whiteing &amp;
+                    Piecyk (2015), <em>Green Logistics</em>. Distances are approximate. Full method on the
+                    <a href="methodology.html">Our Data</a> page. </p>
+            </section>
+
+            <section class="section">
+                <h2> Ready to Order? </h2>
+                <p> Create your account and pay on the <a href="regpay.html">Register &amp; Pay</a> page.
+                    Inside Lyon, your order is delivered by one of our <a href="couriers.html">couriers</a>. </p>
+                <a href="regpay.html" class="button">Order now</a>
+            </section>
+        </main>
+
+        <footer id="footer">
+            <p> EcoBrand, 12 Rue de Gerland, 69007 Lyon, France - hello@ecobrand.fr<br>
+                #EcoB - EcoBrand for the Planet! - <span id="year"></span><br>
+                <span class="small">Student prototype: products, partners, couriers and figures are demo data.</span> </p>
+        </footer>
+    </body>
+</html>

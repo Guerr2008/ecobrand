@@ -1,0 +1,402 @@
+/* EcoBrand - style.css
+   One stylesheet for all pages. Built from our Homework style.css:
+   same colours, .intro, .section, .card, .price, .origin, .highlight, #footer.
+   Changes: Flexbox navigation and cards (Guide 2), styled forms (Guide 4). */
+
+
+/* ---------- Page ---------- */
+
+body {
+    background-image: url("images/background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #0f1f14;
+    color: #e8f0e3;
+    font-family: arial;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0px;
+}
+
+
+/* ---------- Navigation bar (Flexbox) ---------- */
+
+#navigation {
+    display: flex;
+    flex-wrap: wrap;           /* links go to a second line on small screens */
+    align-items: center;
+    list-style-type: none;
+    margin: 0px;
+    padding: 0px;
+    background-color: #0f1f14;
+}
+
+#navigation .logo {
+    padding: 8px 15px;
+}
+
+#navigation .logo img {
+    height: 32px;
+    display: block;
+}
+
+#navigation a {
+    display: block;
+    padding: 15px 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#navigation a:link {
+    color: #e8f0e3;
+}
+
+#navigation a:visited {
+    color: #e8f0e3;
+}
+
+#navigation a:hover {
+    background-color: #2f5d3a;
+    color: #ffffff;
+}
+
+#navigation a:active {
+    color: #e6c35c;
+}
+
+#navigation .current {
+    background-color: #2f5d3a;
+}
+
+
+/* ---------- Text ---------- */
+
+h1 {
+    color: #ffffff;
+    text-align: center;
+    font-size: 2.5rem;
+    font-family: Georgia, serif;
+    margin-bottom: 5px;
+}
+
+h2 {
+    color: #a8d5a2;
+    text-align: left;
+    font-family: Georgia, serif;
+}
+
+h3 {
+    color: #d9ead3;
+    font-size: 1.1rem;
+}
+
+a {
+    color: #a8d5a2;
+}
+
+.slogan {
+    font-style: italic;
+    font-size: 1.2rem;
+}
+
+.highlight {
+    font-weight: bold;
+    color: #e6c35c;
+}
+
+.important {
+    text-decoration: underline;
+}
+
+#key-principle {
+    font-weight: bold;
+    color: #e6c35c;
+}
+
+.small {
+    font-size: 0.85rem;
+    color: #c5d6c0;
+}
+
+
+/* ---------- Blocks ---------- */
+
+.intro {
+    background-color: rgba(10, 25, 14, 0.75);
+    text-align: center;
+    padding: 20px;
+}
+
+.section {
+    background-color: rgba(10, 25, 14, 0.75);
+    margin: 20px;
+    padding: 20px;
+}
+
+/* Call-to-action link that looks like a button (bright green = action) */
+.button {
+    display: inline-block;
+    background-color: #7bc96f;
+    color: #0f1f14;
+    padding: 10px 18px;
+    margin: 5px 5px 5px 0px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: #a8e29c;
+}
+
+/* Honest limits of a number or a feature */
+.disclaimer {
+    border-left: 4px solid #e6c35c;
+    background-color: rgba(230, 195, 92, 0.12);
+    padding: 10px 15px;
+    font-size: 0.9rem;
+}
+
+/* Used by toggleDetails() in script.js */
+.hidden {
+    display: none;
+}
+
+
+/* ---------- Cards (products, partners, rewards) ---------- */
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 20px;
+}
+
+.card {
+    width: 260px;
+    margin: 10px;
+    padding: 15px;
+    background-color: rgba(10, 25, 14, 0.85);
+    border: 1px solid #2f5d3a;
+    border-radius: 8px;
+}
+
+/* Product photos: same height on every card, cropped to fill it */
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.card:hover {
+    border-color: #7bc96f;
+}
+
+.card h2,
+.card h3 {
+    margin-top: 5px;
+}
+
+.origin {
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: #e6c35c;
+}
+
+/* Small label such as "EcoBrand" or "Partner" */
+.badge {
+    display: inline-block;
+    background-color: #7bc96f;
+    color: #0f1f14;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 10px;
+}
+
+.partner-badge {
+    background-color: #e6c35c;
+}
+
+/* Grey box that shows where a photo will go */
+.photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 140px;
+    border: 2px dashed #5f8a66;
+    border-radius: 6px;
+    color: #a8d5a2;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.points {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #7bc96f;
+}
+
+
+/* ---------- Founders (floated layout, Guide 2) ---------- */
+
+.founders {
+    overflow: hidden;
+}
+
+.founder {
+    float: left;
+    width: 28%;
+    margin: 10px 2%;
+}
+
+
+/* ---------- Supply chain steps ---------- */
+
+.steps li {
+    margin-bottom: 8px;
+}
+
+.steps strong {
+    color: #e6c35c;
+}
+
+
+/* ---------- Leaderboard (list + Flexbox, no table) ---------- */
+
+.leaderboard {
+    list-style-type: none;
+    padding: 0px;
+}
+
+.leaderboard li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #2f5d3a;
+}
+
+.leaderboard li span {
+    width: 13%;
+    min-width: 90px;
+}
+
+.leaderboard .head {
+    font-weight: bold;
+    color: #a8d5a2;
+}
+
+.leaderboard .first {
+    background-color: rgba(230, 195, 92, 0.15);
+}
+
+
+/* ---------- Forms (Guide 4: labels, inputs, box model) ---------- */
+
+form {
+    max-width: 500px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    box-sizing: border-box;      /* padding stays inside the width */
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #5f8a66;
+    border-radius: 5px;
+    background-color: #f4f1e8;    /* pale organic white */
+    color: #0f1f14;
+    font-family: arial;
+    font-size: 1rem;
+}
+
+/* Radio buttons and checkboxes stay small, next to their text */
+.choice input {
+    width: auto;
+    margin-right: 6px;
+}
+
+.choice {
+    font-weight: normal;
+}
+
+/* The submit buttons have class="send" */
+.send {
+    width: auto;
+    margin-top: 15px;
+    background-color: #7bc96f;
+    color: #0f1f14;
+    font-weight: bold;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.send:hover {
+    background-color: #a8e29c;
+}
+
+/* Text written by JavaScript after a calculation or a form */
+.result {
+    font-weight: bold;
+    color: #e6c35c;
+}
+
+/* FAQ question buttons */
+.question {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background-color: #1d3a25;
+    color: #e8f0e3;
+    border: 1px solid #2f5d3a;
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.question:hover {
+    background-color: #2f5d3a;
+}
+
+
+/* ---------- Embedded map and video ---------- */
+
+iframe {
+    width: 100%;
+    max-width: 600px;
+    height: 320px;
+    border: 0px;
+}
+
+
+/* ---------- Footer ---------- */
+
+#footer {
+    clear: both;
+    background-color: #0f1f14;
+    color: #d9ead3;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9rem;
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title> EcoBrand - About </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="The story, founders and principles behind EcoBrand.">
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <link rel="icon" type="image/jpg" href="images/logo.jpg">
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul id="navigation">
+                    <li class="logo"><img src="images/logo.jpg" alt="EcoBrand logo"></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="current">About</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="impact.html">Impact</a></li>
+                    <li><a href="couriers.html">Couriers</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li><a href="methodology.html">Our Data</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="regpay.html">Register &amp; Pay</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="intro">
+                <h1> About EcoBrand </h1>
+                <p class="slogan"> Three founders, one idea: prove it, don't just say it. </p>
+            </section>
+
+            <section class="section">
+                <h2> Our Story </h2>
+                <p> EcoBrand started in Gerland, Lyon, with a simple frustration: every clothing brand
+                    called itself "green", but almost none showed the numbers. Our first website was a
+                    single page that told people we were sustainable without letting them check it.
+                    This platform replaces it: every garment now comes with its own data, and every
+                    delivery in Lyon is made without fuel. </p>
+            </section>
+
+            <!-- Founder profiles: floated layout from our CSS lesson -->
+            <section class="section">
+                <h2> The Founders </h2>
+                <div class="founders">
+                    <article class="founder">
+                        <div class="photo">Photo: Camille Laurent</div>
+                        <h3> Camille Laurent </h3>
+                        <p> Brand identity and ethical sourcing. Trained in sustainable textiles, Camille
+                            chooses our materials and checks that what we say matches what our suppliers
+                            do. </p>
+                    </article>
+                    <article class="founder">
+                        <div class="photo">Photo: Shamista Mehta</div>
+                        <h3> Shamista Mehta </h3>
+                        <p> Data integrity and supply chain compliance. Shamista collects transport
+                            distances and emission factors, and built the method behind our carbon
+                            calculator. </p>
+                    </article>
+                    <article class="founder">
+                        <div class="photo">Photo: Shujuan Zhang</div>
+                        <h3> Shujuan Zhang </h3>
+                        <p> UX design and platform credibility. Shujuan designs the platform and asks
+                            one question about every page: is this design backed by evidence? </p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2> Our Five Principles </h2>
+                <!-- A class (.important) and an id (#key-principle) on the same list -->
+                <ol>
+                    <li id="key-principle">Publish sourcing and impact data that anyone can check</li>
+                    <li class="important">Pay fair wages and ensure safe working conditions across the whole supply chain</li>
+                    <li>Source certified natural fibres and recycled materials</li>
+                    <li class="important">Minimise toxic waste and microfibre pollution</li>
+                    <li>Design garments for repair, reuse and recycling</li>
+                </ol>
+                <p> These principles are also the rules our <a href="partners.html">partner producers</a>
+                    must follow. </p>
+            </section>
+
+            <section class="section">
+                <h2> Inside Our Workshop </h2>
+                <!-- To add our video: replace this box with the iframe given by YouTube
+                     ("Share" then "Embed"), or with a <video controls> tag and a file in images/ -->
+                <div class="photo">Video: a tour of the Gerland workshop (to be added by our team)</div>
+                <p> Every EcoBrand garment is cut, sewn and checked in our Gerland workshop, where we also
+                    run a free repair café every Saturday morning. </p>
+            </section>
+        </main>
+
+        <footer id="footer">
+            <p> EcoBrand, 12 Rue de Gerland, 69007 Lyon, France - hello@ecobrand.fr<br>
+                #EcoB - EcoBrand for the Planet! - <span id="year"></span><br>
+                <span class="small">Student prototype: products, partners, couriers and figures are demo data.</span> </p>
+        </footer>
+    </body>
+</html>
