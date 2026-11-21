@@ -17,6 +17,7 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="products.html" class="current">Products</a></li>
+                    <li><a href="learning.html">Recognition</a></li>
                     <li><a href="impact.html">Impact</a></li>
                     <li><a href="couriers.html">Couriers</a></li>
                     <li><a href="rewards.html">Rewards</a></li>
@@ -30,6 +31,12 @@
         </header>
 
         <main>
+            <!-- Shown only if JavaScript is switched off in the browser -->
+            <noscript>
+                <p class="disclaimer"> JavaScript is switched off in your browser, so the carbon footprint calculator below cannot give you an answer.
+                    Everything else on this page still works. </p>
+            </noscript>
+
             <section class="intro">
                 <h1> Our Products </h1>
                 <p class="slogan"> Every garment comes with its origin, its materials and its kilometres. </p>
@@ -51,6 +58,7 @@
                 <h2> The EcoBrand Collection </h2>
                 <div class="products">
                     <article class="card">
+                        <span class="corner">GOTS certified</span>
                         <img src="images/tshirt.jpg" alt="Organic cotton T-shirt">
                         <p><span class="badge">EcoBrand</span> <span class="badge">GOTS organic cotton</span></p>
                         <h3> Organic Cotton T-shirt </h3>
@@ -131,6 +139,7 @@
                     </article>
 
                     <article class="card">
+                        <span class="corner">GOTS certified</span>
                         <div class="photo">Photo: organic cotton socks</div>
                         <p><span class="badge partner-badge">Partner</span> <span class="badge">GOTS organic cotton</span></p>
                         <h3> Organic Cotton Socks </h3>
@@ -143,38 +152,38 @@
                 <p class="small"> Partner names are fictional examples for this prototype. </p>
             </section>
 
-            <!-- Supply chain profiles: each step from the raw material to the customer -->
+            <!-- Supply chain profiles as a timeline: the numbers, the joining line and
+                 the transport tags are all drawn with CSS (.timeline in style.css) -->
             <section class="section">
                 <h2> Supply Chain Profiles </h2>
                 <p> Where and how three of our products are made, step by step. </p>
 
                 <h3> Organic Cotton T-shirt </h3>
-                <ol class="steps">
-                    <li><strong>Fibre:</strong> organic cotton grown without synthetic pesticides in the Aegean region, Turkey (GOTS certified).</li>
-                    <li><strong>Fabric:</strong> spun and knitted in Izmir with dyes that meet the OEKO-TEX Standard 100.</li>
-                    <li><strong>Transport:</strong> about 2,700 km by truck from Izmir to Lyon.</li>
-                    <li><strong>Making:</strong> cut and sewn in our Gerland workshop by employees paid a fair wage.</li>
-                    <li><strong>Delivery:</strong> by bike or on foot inside Lyon.</li>
-                    <li><strong>End of life:</strong> free repairs at our repair café, then take-back for recycling.</li>
+                <ol class="timeline">
+                    <li><span class="step">1</span><span class="what"><strong>Fibre:</strong> organic cotton grown without synthetic pesticides in the Aegean region, Turkey (GOTS certified).</span></li>
+                    <li><span class="step">2</span><span class="what"><strong>Fabric:</strong> spun and knitted in Izmir with dyes that meet the OEKO-TEX Standard 100.</span></li>
+                    <li><span class="step">3</span><span class="what"><strong>Transport:</strong> about 2,700 km by truck from Izmir to Lyon. <span class="mode mode-road">Road</span></span></li>
+                    <li><span class="step">4</span><span class="what"><strong>Making:</strong> cut and sewn in our Gerland workshop by employees paid a fair wage.</span></li>
+                    <li><span class="step">5</span><span class="what"><strong>Delivery:</strong> by bike or on foot inside Lyon. <span class="mode mode-local">Zero fuel</span></span></li>
+                    <li><span class="step">6</span><span class="what"><strong>End of life:</strong> free repairs at our repair café, then take-back for recycling.</span></li>
                 </ol>
 
                 <h3> Recycled Wool Sweater </h3>
-                <ol class="steps">
-                    <li><strong>Fibre:</strong> old wool garments collected and sorted by colour in Prato, Italy, so no new dye is needed.</li>
-                    <li><strong>Yarn:</strong> the wool is shredded, re-spun and knitted in Prato.</li>
-                    <li><strong>Transport:</strong> about 750 km by truck from Prato to Lyon.</li>
-                    <li><strong>Packing:</strong> quality check in Lyon, recycled cardboard, no plastic.</li>
-                    <li><strong>Delivery:</strong> by bike or on foot inside Lyon.</li>
-                    <li><strong>End of life:</strong> darning kit included, and the sweater can be recycled again.</li>
+                <ol class="timeline">
+                    <li><span class="step">1</span><span class="what"><strong>Fibre:</strong> old wool garments collected and sorted by colour in Prato, Italy, so no new dye is needed.</span></li>
+                    <li><span class="step">2</span><span class="what"><strong>Yarn:</strong> the wool is shredded, re-spun and knitted in Prato.</span></li>
+                    <li><span class="step">3</span><span class="what"><strong>Transport:</strong> about 750 km by truck from Prato to Lyon. <span class="mode mode-road">Road</span></span></li>
+                    <li><span class="step">4</span><span class="what"><strong>Packing:</strong> quality check in Lyon, recycled cardboard, no plastic.</span></li>
+                    <li><span class="step">5</span><span class="what"><strong>Delivery:</strong> by bike or on foot inside Lyon. <span class="mode mode-local">Zero fuel</span></span></li>
+                    <li><span class="step">6</span><span class="what"><strong>End of life:</strong> darning kit included, and the sweater can be recycled again.</span></li>
                 </ol>
 
                 <h3> Organic Cotton Socks (Kapas Co-op) </h3>
-                <ol class="steps">
-                    <li><strong>Fibre:</strong> organic cotton grown by a farmers' co-operative in Tamil Nadu, India.</li>
-                    <li><strong>Knitting:</strong> in Tiruppur, in a workshop checked against the ILO core labour standards.</li>
-                    <li><strong>Transport:</strong> about 8,000 km by sea to Marseille, then 315 km by truck to Lyon.
-                        By plane, the sea part would emit about 26 times more CO2.</li>
-                    <li><strong>Delivery:</strong> by bike or on foot inside Lyon.</li>
+                <ol class="timeline">
+                    <li><span class="step">1</span><span class="what"><strong>Fibre:</strong> organic cotton grown by a farmers' co-operative in Tamil Nadu, India.</span></li>
+                    <li><span class="step">2</span><span class="what"><strong>Knitting:</strong> in Tiruppur, in a workshop checked against the ILO core labour standards.</span></li>
+                    <li><span class="step">3</span><span class="what"><strong>Transport:</strong> about 8,000 km by sea to Marseille, then 315 km by truck to Lyon. By plane, the sea part would emit about 26 times more CO2. <span class="mode mode-sea">Sea</span> <span class="mode mode-road">Road</span></span></li>
+                    <li><span class="step">4</span><span class="what"><strong>Delivery:</strong> by bike or on foot inside Lyon. <span class="mode mode-local">Zero fuel</span></span></li>
                 </ol>
             </section>
 
@@ -213,7 +222,7 @@
 
                     <input type="submit" value="Calculate" class="send">
                 </form>
-                <p id="result" class="result"></p>
+                <p id="result" class="result" aria-live="polite"></p>
 
                 <p class="small"> Distances on our cards: T-shirt 2,700 km, Sweater 750 km, Trousers 1,600 km,
                     Scarf 4 km, Shoes 1,700 km, Socks 8,000 km by sea (+ 315 km by road),

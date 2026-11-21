@@ -17,6 +17,7 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="products.html">Products</a></li>
+                    <li><a href="learning.html">Recognition</a></li>
                     <li><a href="impact.html">Impact</a></li>
                     <li><a href="couriers.html">Couriers</a></li>
                     <li><a href="rewards.html">Rewards</a></li>
@@ -47,12 +48,38 @@
                 <p> Used on the <a href="products.html#calculator">Products page</a>. </p>
                 <p class="highlight"> CO2 (kg) = weight (tonnes) × distance (km) × emission factor (kg CO2 per tonne-km) </p>
                 <h3> Emission factors </h3>
-                <ul>
-                    <li>Air freight: 0.21 kg CO2 per tonne-km</li>
-                    <li>Road freight: 0.12 kg CO2 per tonne-km</li>
-                    <li>Sea freight: 0.008 kg CO2 per tonne-km</li>
-                    <li>Bike or on foot: 0 kg (no fuel burnt)</li>
-                </ul>
+                <table>
+                    <caption> The four factors used by our calculator, in kg of CO2 per tonne-km. </caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Transport</th>
+                            <th scope="col" class="number">kg CO2 per tonne-km</th>
+                            <th scope="col">Where we use it</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Air freight</th>
+                            <td class="number">0.21</td>
+                            <td>Comparison only: we never ship by plane</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Road freight</th>
+                            <td class="number">0.12</td>
+                            <td>Turkey, Italy, Portugal and France to Lyon</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Sea freight</th>
+                            <td class="number">0.008</td>
+                            <td>India to Marseille, for the socks</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Bike or on foot</th>
+                            <td class="number">0</td>
+                            <td>Every delivery inside Lyon: no fuel is burnt</td>
+                        </tr>
+                    </tbody>
+                </table>
                 <h3> Worked example </h3>
                 <p> A 0.4 kg garment travelling 9,200 km: </p>
                 <ul>

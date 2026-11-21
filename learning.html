@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title> EcoBrand - Category Recognition </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="EcoBrand image recognition: the model proposes a category when a seller adds a new product.">
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <link rel="icon" type="image/jpg" href="images/logo.jpg">
+        <!-- Two Google libraries, then our own files. "defer" keeps this order. -->
+        <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" defer></script>
+        <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js" defer></script>
+        <script src="script.js" defer></script>
+        <script src="learning.js" defer></script>
+    </head>
+    <body>
+        <!-- Same navigation bar on every page. class="current" marks the page we are on. -->
+        <header>
+            <nav>
+                <ul id="navigation">
+                    <li class="logo"><img src="images/logo.jpg" alt="EcoBrand logo"></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="learning.html" class="current">Recognition</a></li>
+                    <li><a href="impact.html">Impact</a></li>
+                    <li><a href="couriers.html">Couriers</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li><a href="methodology.html">Our Data</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="regpay.html">Register &amp; Pay</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Shown only if JavaScript is switched off in the browser -->
+            <noscript>
+                <p class="disclaimer"> JavaScript is switched off in your browser, so the image model cannot run and no category can be proposed.
+                    Everything else on this page still works. </p>
+            </noscript>
+
+            <section class="intro">
+                <h1> Recognise a Garment </h1>
+                <p class="slogan"> Show us the photo, we propose the category. </p>
+                <a href="#tool" class="button">Test the model</a>
+            </section>
+
+            <section class="section">
+                <h2> Why We Built This </h2>
+                <p> Our <a href="partners.html">partner producers</a> add their own products to the
+                    EcoBrand shop. When a seller fills the product form, choosing the right category by
+                    hand is slow and everybody writes it differently: "tee", "T shirt", "tshirt". So the
+                    shop becomes hard to search. </p>
+                <p> We trained an image model on photos of our own products with
+                    <a href="https://teachablemachine.withgoogle.com/" target="_blank">Teachable
+                    Machine</a> (Google). The seller uploads the photo of the garment, the model reads it
+                    and <span class="highlight">proposes the category</span>. The seller only has to
+                    confirm it, or correct it if the model is wrong. </p>
+                <p> The model knows four categories today: T-shirt, Sweater, Trousers and Shoes. </p>
+            </section>
+
+            <!-- The test tool: a photo from the computer, or the camera -->
+            <section class="section" id="tool">
+                <h2> Test the Model </h2>
+                <p> Choose a photo of a garment on your computer, or use your camera. The model stays in
+                    your browser: no photo is sent to a server. </p>
+                <p id="learningStatus" class="small"> The model is loaded the first time you use it. </p>
+
+                <form id="photoForm" onsubmit="return classifyPhoto()">
+                    <label for="photoFile">Photo of the garment:</label>
+                    <input type="file" id="photoFile" accept="image/*">
+
+                    <input type="submit" value="Recognise the garment" class="send">
+                </form>
+
+                <p> Or show the garment to your camera: </p>
+                <button type="button" class="send" onclick="startCamera()">Start the camera</button>
+                <button type="button" class="send" onclick="stopCamera()">Stop the camera</button>
+
+                <!-- The chosen photo and the camera picture appear here -->
+                <div class="previews">
+                    <img id="preview" class="hidden" alt="The photo you chose">
+                    <div id="webcam-container"></div>
+                </div>
+
+                <h3> Result </h3>
+                <p id="learningResult" class="result" aria-live="polite"></p>
+                <ul id="scores" class="scores"></ul>
+
+                <!-- The disclaimer is part of the tool, not small print -->
+                <p class="disclaimer"> <strong>Method and limits.</strong> The model was trained by three
+                    students on a small number of photos of our own products, so it only knows four
+                    categories and it is less sure on a photo taken in a dark room, on a busy background,
+                    or on a garment folded flat. It cannot read the material, the size or the condition: a
+                    recycled wool sweater and a conventional one look the same to it. This is why the
+                    category is only a <span class="highlight">proposal</span> and the seller always keeps
+                    the last word. Model: image classification trained with Teachable Machine (Google),
+                    running with TensorFlow.js. </p>
+            </section>
+
+            <!-- What the seller really sees: the form, with the category pre-filled -->
+            <section class="section">
+                <h2> The Seller's Product Form </h2>
+                <p> This is the form a partner producer fills to add a product. The category and the weight
+                    are already filled by the model: the seller checks them and adds the rest. </p>
+
+                <form id="productForm" onsubmit="return publishProduct()">
+                    <label for="newName">Name of the product:</label>
+                    <input type="text" id="newName" placeholder="for example Organic Cotton T-shirt">
+
+                    <label for="newCategory">Category (proposed by the model):</label>
+                    <select id="newCategory">
+                        <option value="T-shirt">T-shirt</option>
+                        <option value="Sweater">Sweater</option>
+                        <option value="Trousers">Trousers</option>
+                        <option value="Shoes">Shoes</option>
+                    </select>
+
+                    <label for="newWeight">Weight of one item (kg):</label>
+                    <input type="number" id="newWeight" min="0.01" step="0.01" placeholder="for example 0.2">
+
+                    <label for="newPrice">Price (€):</label>
+                    <input type="number" id="newPrice" min="1" step="0.5" placeholder="for example 29">
+
+                    <input type="submit" value="Publish the product" class="send">
+                </form>
+                <p id="publishResult" class="result" aria-live="polite"></p>
+
+                <p class="small"> Demo: nothing is saved. The weight is the one our
+                    <a href="products.html#calculator">carbon footprint calculator</a> needs to estimate
+                    the CO2 of the journey to Lyon, which is why the model fills it too. </p>
+            </section>
+        </main>
+
+        <footer id="footer">
+            <p> EcoBrand, 12 Rue de Gerland, 69007 Lyon, France - hello@ecobrand.fr<br>
+                #EcoB - EcoBrand for the Planet! - <span id="year"></span><br>
+                <span class="small">Student prototype: products, partners, couriers and figures are demo data.</span> </p>
+        </footer>
+    </body>
+</html>
