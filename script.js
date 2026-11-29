@@ -116,6 +116,9 @@ function register() {
 
     if (name === "" || email === "" || password === "") {
         resultBox.innerHTML = "Please fill in your name, email and password.";
+    } else if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+        resultBox.innerHTML = "This email address does not look right: it needs an @ and a dot, " +
+            "for example name@example.com.";
     } else if (password.length < 8) {
         resultBox.innerHTML = "Your password needs at least 8 characters.";
     } else if (password !== confirmPassword) {
@@ -128,19 +131,52 @@ function register() {
 }
 
 
+// ---------- regpay.html: is the expiry date written MM/YY? ----------
+// Only things from our lesson: length, charAt, substring, Number and isNaN.
+// The function answers true or false, so pay() stays easy to read.
+function checkExpiry(expiry) {
+    if (expiry.length !== 5) {
+        return false;
+    }
+    if (expiry.charAt(2) !== "/") {
+        return false;
+    }
+
+    var month = Number(expiry.substring(0, 2));
+    var year = Number(expiry.substring(3, 5));
+
+    if (isNaN(month) || isNaN(year)) {
+        return false;
+    }
+    if (month < 1 || month > 12) {
+        return false;
+    }
+    return true;
+}
+
+
 // ---------- regpay.html: payment ----------
 function pay() {
     var price = Number(document.getElementById("payProduct").value);   // euros
     var quantity = Number(document.getElementById("payQuantity").value);
     var delivery = Number(document.getElementById("payDelivery").value); // euros
     var code = document.getElementById("payCode").value.trim();
+    var holder = document.getElementById("payHolder").value.trim();
     var card = document.getElementById("payCard").value.trim();
+    var expiry = document.getElementById("payExpiry").value.trim();
     var resultBox = document.getElementById("payResult");
 
     if (isNaN(quantity) || quantity <= 0) {
         resultBox.innerHTML = "Please choose a quantity of at least 1.";
-    } else if (card.length !== 16) {
-        resultBox.innerHTML = "The card number must have 16 digits (use the test number 1234567812345678).";
+    } else if (holder === "") {
+        resultBox.innerHTML = "Please write the name printed on the card.";
+    } else if (card.length !== 16 || isNaN(Number(card))) {
+        // length is not enough: "abcd" has 4 characters but is not a number.
+        // Number("1234abcd...") gives NaN, so isNaN catches letters.
+        resultBox.innerHTML = "The card number must be 16 digits, numbers only " +
+            "(use the test number 1234567812345678).";
+    } else if (checkExpiry(expiry) === false) {
+        resultBox.innerHTML = "The expiry date must be written MM/YY, with a month between 01 and 12.";
     } else {
         var total = price * quantity + delivery;
         if (code === "ECOB10") {

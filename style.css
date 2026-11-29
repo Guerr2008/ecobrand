@@ -1,8 +1,38 @@
 /* EcoBrand - style.css
    One stylesheet for all pages. Built from our Homework style.css:
    same colours, .intro, .section, .card, .price, .origin, .highlight, #footer.
-   Changes: Flexbox navigation and cards (Guide 2), styled forms (Guide 4). */
+   Changes: Flexbox navigation and cards (Guide 2), styled forms (Guide 4),
+   and for Guide 5: CSS variables, positioning, transition, animation, a
+   table and a media query for phones. */
 
+
+/* ---------- Our palette, in one place (CSS variables) ----------
+   Every colour of the site is written once here. A rule further down
+   calls it with var(--name), so changing a colour changes the whole
+   site. Names come from the EcoBrand case: forest green, organic
+   white, bright green for actions, gold for a number that matters. */
+
+:root {
+    --forest-dark: #0f1f14;
+    --forest-mid: #1d3a25;
+    --forest-light: #2f5d3a;
+    --forest-grey: #5f8a66;
+    --action: #7bc96f;
+    --action-hover: #a8e29c;
+    --leaf: #a8d5a2;
+    --leaf-pale: #d9ead3;
+    --text: #e8f0e3;
+    --text-muted: #c5d6c0;
+    --white: #ffffff;
+    --gold: #e6c35c;
+    --organic-white: #f4f1e8;
+
+    --panel: rgba(10, 25, 14, 0.75);
+    --panel-strong: rgba(10, 25, 14, 0.85);
+    --action-tint: rgba(123, 201, 111, 0.15);
+    --gold-tint: rgba(230, 195, 92, 0.12);
+    --gold-tint-strong: rgba(230, 195, 92, 0.15);
+}
 
 /* ---------- Page ---------- */
 
@@ -12,8 +42,8 @@ body {
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    background-color: #0f1f14;
-    color: #e8f0e3;
+    background-color: var(--forest-dark);
+    color: var(--text);
     font-family: arial;
     font-size: 1rem;
     line-height: 1.5;
@@ -30,7 +60,7 @@ body {
     list-style-type: none;
     margin: 0px;
     padding: 0px;
-    background-color: #0f1f14;
+    background-color: var(--forest-dark);
 }
 
 #navigation .logo {
@@ -50,31 +80,31 @@ body {
 }
 
 #navigation a:link {
-    color: #e8f0e3;
+    color: var(--text);
 }
 
 #navigation a:visited {
-    color: #e8f0e3;
+    color: var(--text);
 }
 
 #navigation a:hover {
-    background-color: #2f5d3a;
-    color: #ffffff;
+    background-color: var(--forest-light);
+    color: var(--white);
 }
 
 #navigation a:active {
-    color: #e6c35c;
+    color: var(--gold);
 }
 
 #navigation .current {
-    background-color: #2f5d3a;
+    background-color: var(--forest-light);
 }
 
 
 /* ---------- Text ---------- */
 
 h1 {
-    color: #ffffff;
+    color: var(--white);
     text-align: center;
     font-size: 2.5rem;
     font-family: Georgia, serif;
@@ -82,18 +112,18 @@ h1 {
 }
 
 h2 {
-    color: #a8d5a2;
+    color: var(--leaf);
     text-align: left;
     font-family: Georgia, serif;
 }
 
 h3 {
-    color: #d9ead3;
+    color: var(--leaf-pale);
     font-size: 1.1rem;
 }
 
 a {
-    color: #a8d5a2;
+    color: var(--leaf);
 }
 
 .slogan {
@@ -103,7 +133,7 @@ a {
 
 .highlight {
     font-weight: bold;
-    color: #e6c35c;
+    color: var(--gold);
 }
 
 .important {
@@ -112,25 +142,25 @@ a {
 
 #key-principle {
     font-weight: bold;
-    color: #e6c35c;
+    color: var(--gold);
 }
 
 .small {
     font-size: 0.85rem;
-    color: #c5d6c0;
+    color: var(--text-muted);
 }
 
 
 /* ---------- Blocks ---------- */
 
 .intro {
-    background-color: rgba(10, 25, 14, 0.75);
+    background-color: var(--panel);
     text-align: center;
     padding: 20px;
 }
 
 .section {
-    background-color: rgba(10, 25, 14, 0.75);
+    background-color: var(--panel);
     margin: 20px;
     padding: 20px;
 }
@@ -138,8 +168,8 @@ a {
 /* Call-to-action link that looks like a button (bright green = action) */
 .button {
     display: inline-block;
-    background-color: #7bc96f;
-    color: #0f1f14;
+    background-color: var(--action);
+    color: var(--forest-dark);
     padding: 10px 18px;
     margin: 5px 5px 5px 0px;
     border-radius: 5px;
@@ -148,13 +178,13 @@ a {
 }
 
 .button:hover {
-    background-color: #a8e29c;
+    background-color: var(--action-hover);
 }
 
 /* Honest limits of a number or a feature */
 .disclaimer {
-    border-left: 4px solid #e6c35c;
-    background-color: rgba(230, 195, 92, 0.12);
+    border-left: 4px solid var(--gold);
+    background-color: var(--gold-tint);
     padding: 10px 15px;
     font-size: 0.9rem;
 }
@@ -175,11 +205,13 @@ a {
 }
 
 .card {
+    position: relative;      /* reference for the corner label below */
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     width: 260px;
     margin: 10px;
     padding: 15px;
-    background-color: rgba(10, 25, 14, 0.85);
-    border: 1px solid #2f5d3a;
+    background-color: var(--panel-strong);
+    border: 1px solid var(--forest-light);
     border-radius: 8px;
 }
 
@@ -192,7 +224,7 @@ a {
 }
 
 .card:hover {
-    border-color: #7bc96f;
+    border-color: var(--action);
 }
 
 .card h2,
@@ -208,14 +240,14 @@ a {
 .price {
     font-weight: bold;
     font-size: 1.3rem;
-    color: #e6c35c;
+    color: var(--gold);
 }
 
 /* Small label such as "EcoBrand" or "Partner" */
 .badge {
     display: inline-block;
-    background-color: #7bc96f;
-    color: #0f1f14;
+    background-color: var(--action);
+    color: var(--forest-dark);
     font-size: 0.75rem;
     font-weight: bold;
     padding: 3px 8px;
@@ -223,7 +255,7 @@ a {
 }
 
 .partner-badge {
-    background-color: #e6c35c;
+    background-color: var(--gold);
 }
 
 /* Grey box that shows where a photo will go */
@@ -232,9 +264,9 @@ a {
     align-items: center;
     justify-content: center;
     height: 140px;
-    border: 2px dashed #5f8a66;
+    border: 2px dashed var(--forest-grey);
     border-radius: 6px;
-    color: #a8d5a2;
+    color: var(--leaf);
     font-size: 0.85rem;
     text-align: center;
 }
@@ -242,7 +274,7 @@ a {
 .points {
     font-weight: bold;
     font-size: 1.2rem;
-    color: #7bc96f;
+    color: var(--action);
 }
 
 
@@ -259,44 +291,53 @@ a {
 }
 
 
-/* ---------- Supply chain steps ---------- */
+/* ---------- Supply chain timeline text ---------- */
 
-.steps li {
-    margin-bottom: 8px;
-}
-
-.steps strong {
-    color: #e6c35c;
+.timeline strong {
+    color: var(--gold);
 }
 
 
-/* ---------- Leaderboard (list + Flexbox, no table) ---------- */
+/* ---------- Tables (Guide 5: leaderboard and emission factors) ---------- */
 
-.leaderboard {
-    list-style-type: none;
-    padding: 0px;
+table {
+    width: 100%;
+    max-width: 700px;
+    border-collapse: collapse;      /* one line between rows, not two */
+    margin-top: 10px;
 }
 
-.leaderboard li {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+caption {
+    text-align: left;
+    font-style: italic;
+    color: var(--text-muted);
+    padding-bottom: 8px;
+}
+
+th,
+td {
+    text-align: left;
     padding: 10px;
-    border-bottom: 1px solid #2f5d3a;
+    border-bottom: 1px solid var(--forest-light);
 }
 
-.leaderboard li span {
-    width: 13%;
-    min-width: 90px;
+thead th {
+    color: var(--leaf);
+    border-bottom: 2px solid var(--forest-light);
 }
 
-.leaderboard .head {
-    font-weight: bold;
-    color: #a8d5a2;
+tbody tr:hover {
+    background-color: var(--action-tint);
 }
 
-.leaderboard .first {
-    background-color: rgba(230, 195, 92, 0.15);
+/* The courier in first place */
+tbody tr.first {
+    background-color: var(--gold-tint-strong);
+}
+
+/* Numbers read better on the right */
+.number {
+    text-align: right;
 }
 
 
@@ -319,10 +360,10 @@ textarea {
     box-sizing: border-box;      /* padding stays inside the width */
     padding: 8px;
     margin-top: 4px;
-    border: 1px solid #5f8a66;
+    border: 1px solid var(--forest-grey);
     border-radius: 5px;
-    background-color: #f4f1e8;    /* pale organic white */
-    color: #0f1f14;
+    background-color: var(--organic-white);    /* pale organic white */
+    color: var(--forest-dark);
     font-family: arial;
     font-size: 1rem;
 }
@@ -341,8 +382,8 @@ textarea {
 .send {
     width: auto;
     margin-top: 15px;
-    background-color: #7bc96f;
-    color: #0f1f14;
+    background-color: var(--action);
+    color: var(--forest-dark);
     font-weight: bold;
     border: none;
     padding: 10px 20px;
@@ -350,13 +391,13 @@ textarea {
 }
 
 .send:hover {
-    background-color: #a8e29c;
+    background-color: var(--action-hover);
 }
 
 /* Text written by JavaScript after a calculation or a form */
 .result {
     font-weight: bold;
-    color: #e6c35c;
+    color: var(--gold);
 }
 
 /* FAQ question buttons */
@@ -364,9 +405,9 @@ textarea {
     display: block;
     width: 100%;
     text-align: left;
-    background-color: #1d3a25;
-    color: #e8f0e3;
-    border: 1px solid #2f5d3a;
+    background-color: var(--forest-mid);
+    color: var(--text);
+    border: 1px solid var(--forest-light);
     border-radius: 5px;
     padding: 10px;
     margin-top: 10px;
@@ -376,7 +417,7 @@ textarea {
 }
 
 .question:hover {
-    background-color: #2f5d3a;
+    background-color: var(--forest-light);
 }
 
 
@@ -390,12 +431,259 @@ iframe {
 }
 
 
+/* ---------- Category recognition (learning.html) ---------- */
+
+/* The camera buttons are <button>, not <input type="submit">:
+   this gives them the same text as our other buttons. */
+button.send {
+    font-family: arial;
+    font-size: 1rem;
+    margin-right: 5px;
+}
+
+/* The chosen photo and the camera picture, side by side */
+.previews {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* Both are 224 pixels: the size the model was trained on */
+#preview,
+#webcam-container canvas {
+    width: 224px;
+    height: 224px;
+    object-fit: cover;
+    margin: 10px 10px 0px 0px;
+    border: 1px solid var(--forest-light);
+    border-radius: 6px;
+}
+
+/* One line per category with its score, like the courier leaderboard */
+.scores {
+    list-style-type: none;
+    max-width: 500px;
+    padding: 0px;
+}
+
+.scores li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--forest-light);
+}
+
+/* The category the model proposes */
+.scores .best {
+    background-color: var(--action-tint);
+    font-weight: bold;
+    color: var(--gold);
+}
+
+
+/* ---------- Corner label (Guide 5: CSS positioning) ----------
+   The card above is position: relative, so it becomes the reference.
+   position: absolute then pins this label to the card's own corner,
+   instead of leaving it in the flow of the text. */
+
+.corner {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--gold);
+    color: var(--forest-dark);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 9px;
+    border-radius: 10px;
+}
+
+
+/* ---------- Supply chain timeline (Flexbox + positioning) ---------- */
+
+.timeline {
+    list-style-type: none;
+    margin: 15px 0px;
+    padding: 0px;
+    max-width: 700px;
+}
+
+.timeline li {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    padding-bottom: 18px;
+}
+
+/* The line that joins one step to the next, drawn with ::before */
+.timeline li::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    left: 13px;
+    width: 2px;
+    height: calc(100% - 30px);
+    background-color: var(--forest-light);
+}
+
+/* The last step has nothing to join */
+.timeline li:last-child::before {
+    display: none;
+}
+
+.timeline .step {
+    flex: 0 0 28px;
+    height: 28px;
+    margin-right: 12px;
+    border-radius: 50%;
+    background-color: var(--action);
+    color: var(--forest-dark);
+    font-weight: bold;
+    text-align: center;
+    line-height: 28px;
+}
+
+.timeline .what {
+    flex: 1;
+}
+
+/* Colour tag for the transport used in that step */
+.mode {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    background-color: var(--forest-light);
+    color: var(--text);
+}
+
+.mode-road {
+    background-color: var(--gold);
+    color: var(--forest-dark);
+}
+
+.mode-sea {
+    background-color: var(--forest-grey);
+    color: var(--white);
+}
+
+.mode-local {
+    background-color: var(--action);
+    color: var(--forest-dark);
+}
+
+
+/* ---------- Movement (Guide 5: transition and animation) ---------- */
+
+/* The card lifts a little under the mouse. transition makes the change
+   smooth instead of instant. The transition itself is on .card above,
+   because the browser needs it on the normal state, not only on :hover. */
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.button,
+.send,
+.question,
+#navigation a {
+    transition: background-color 0.2s;
+}
+
+/* Each block appears softly when the page opens. @keyframes describes the
+   start and the end of the movement, animation plays it once. */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+.intro,
+.section {
+    animation: fade-in 0.5s ease-out;
+}
+
+/* Someone who asked their computer for less movement sees none of it */
+@media (prefers-reduced-motion: reduce) {
+    .intro,
+    .section {
+        animation: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+
+
+/* ---------- Phone layout (Guide 5: media query) ----------
+   The EcoBrand case says more than 65 % of fashion browsing in France is
+   done on a phone. Under 700 px the floated and fixed-width blocks become
+   full width, so nothing is cut off. */
+
+@media (max-width: 700px) {
+    #navigation a {
+        padding: 10px 8px;
+        font-size: 0.95rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .intro,
+    .section {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    /* The founders are floated at 28 %: one under the other on a phone */
+    .founder {
+        float: none;
+        width: 100%;
+        margin: 10px 0px;
+    }
+
+    /* Cards fill the width instead of staying at 260 px */
+    .products {
+        margin: 10px 0px;
+    }
+
+    .card {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 10px 0px;
+    }
+
+    form {
+        max-width: 100%;
+    }
+
+    iframe {
+        height: 240px;
+    }
+
+    /* Smaller cells so the seven columns still fit */
+    th,
+    td {
+        padding: 8px 5px;
+        font-size: 0.85rem;
+    }
+}
+
+
 /* ---------- Footer ---------- */
 
 #footer {
     clear: both;
-    background-color: #0f1f14;
-    color: #d9ead3;
+    background-color: var(--forest-dark);
+    color: var(--leaf-pale);
     text-align: center;
     padding: 15px;
     font-size: 0.9rem;

@@ -17,6 +17,7 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="products.html">Products</a></li>
+                    <li><a href="learning.html">Recognition</a></li>
                     <li><a href="impact.html">Impact</a></li>
                     <li><a href="couriers.html" class="current">Couriers</a></li>
                     <li><a href="rewards.html">Rewards</a></li>
@@ -71,20 +72,100 @@
                 </ul>
             </section>
 
-            <!-- Leaderboard: an ordered list styled with Flexbox. Data is fictional. -->
+            <!-- Leaderboard section. Data is fictional. -->
             <section class="section">
                 <h2> Leaderboard - Spring Season </h2>
-                <ol class="leaderboard">
-                    <li class="head"><span>Rank</span><span>Courier</span><span>Mode</span><span>Deliveries</span><span>Distance</span><span>On time</span><span>Points</span></li>
-                    <li class="first"><span>1</span><span>Lina R.</span><span>Bike</span><span>64</span><span>410 km</span><span>61</span><span class="points">1,765</span></li>
-                    <li><span>2</span><span>Sarah K.</span><span>Bike</span><span>51</span><span>330 km</span><span>47</span><span class="points">1,405</span></li>
-                    <li><span>3</span><span>La Vogue crew</span><span>Boat</span><span>90</span><span>48 km</span><span>88</span><span class="points">1,388</span></li>
-                    <li><span>4</span><span>Tom B.</span><span>On foot</span><span>58</span><span>160 km</span><span>57</span><span class="points">1,345</span></li>
-                    <li><span>5</span><span>Yanis M.</span><span>Bike</span><span>40</span><span>260 km</span><span>38</span><span class="points">1,110</span></li>
-                    <li><span>6</span><span>Chloé D.</span><span>On foot</span><span>35</span><span>95 km</span><span>35</span><span class="points">810</span></li>
-                    <li><span>7</span><span>Hugo P.</span><span>Bike</span><span>22</span><span>140 km</span><span>20</span><span class="points">600</span></li>
-                    <li><span>8</span><span>Inès T.</span><span>On foot</span><span>18</span><span>52 km</span><span>18</span><span class="points">426</span></li>
-                </ol>
+                <!-- Leaderboard as a real HTML table: the natural element for data
+                     with rows and columns. Numbers are fictional. -->
+                <table>
+                    <caption> Spring season, Lyon. One point is given for every kilometre
+                        delivered without fuel, plus a bonus for deliveries on time. </caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Rank</th>
+                            <th scope="col">Courier</th>
+                            <th scope="col">Mode</th>
+                            <th scope="col" class="number">Deliveries</th>
+                            <th scope="col" class="number">Distance</th>
+                            <th scope="col" class="number">On time</th>
+                            <th scope="col" class="number">Points</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="first">
+                            <th scope="row">1</th>
+                            <td>Lina R.</td>
+                            <td>Bike</td>
+                            <td class="number">64</td>
+                            <td class="number">410 km</td>
+                            <td class="number">61</td>
+                            <td class="number points">1,765</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Sarah K.</td>
+                            <td>Bike</td>
+                            <td class="number">51</td>
+                            <td class="number">330 km</td>
+                            <td class="number">47</td>
+                            <td class="number points">1,405</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td>La Vogue crew</td>
+                            <td>Boat</td>
+                            <td class="number">90</td>
+                            <td class="number">48 km</td>
+                            <td class="number">88</td>
+                            <td class="number points">1,388</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">4</th>
+                            <td>Tom B.</td>
+                            <td>On foot</td>
+                            <td class="number">58</td>
+                            <td class="number">160 km</td>
+                            <td class="number">57</td>
+                            <td class="number points">1,345</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">5</th>
+                            <td>Yanis M.</td>
+                            <td>Bike</td>
+                            <td class="number">40</td>
+                            <td class="number">260 km</td>
+                            <td class="number">38</td>
+                            <td class="number points">1,110</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">6</th>
+                            <td>Chloé D.</td>
+                            <td>On foot</td>
+                            <td class="number">35</td>
+                            <td class="number">95 km</td>
+                            <td class="number">35</td>
+                            <td class="number points">810</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">7</th>
+                            <td>Hugo P.</td>
+                            <td>Bike</td>
+                            <td class="number">22</td>
+                            <td class="number">140 km</td>
+                            <td class="number">20</td>
+                            <td class="number points">600</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">8</th>
+                            <td>Inès T.</td>
+                            <td>On foot</td>
+                            <td class="number">18</td>
+                            <td class="number">52 km</td>
+                            <td class="number">18</td>
+                            <td class="number points">426</td>
+                        </tr>
+                    </tbody>
+                </table>
                 <p class="small"> Fictional couriers and numbers, used to show how the leaderboard would
                     work. The boat crew is a test route of our sailing boat project. </p>
             </section>
